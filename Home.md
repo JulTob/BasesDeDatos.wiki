@@ -112,36 +112,18 @@ graph LR
     ent[Entidad]
     dev[[Entidad Devil]]
     end
+
   subgraph Relación
     rel{Relación}
     vin{Vinculo}
     end
-
-
-    dev:::weak
-    vin:::weak
-    ent:::strong
-    rel:::strong
-    classDef weak color:#30f, stroke:#00f, stroke-width:4px, 
-    classDef strong color:#000, stroke:#000, stroke-width:4px, 
-```
-
-
-
-```mermaid
----
-config:
-  theme: 'base'
-  themeVariables:
-    background: '#fff'
----
-graph LR
-  subgraph "Grafica Basica"
-    direction TB
-    ent[Entidad]
-    dev[[Entidad Devil]]
-    rel{Relación}
-    vin{Vinculo}
+ 
+  subgraph Atributos
+    atr([Atributo])
+    katr([Atributo Clave])
+    pkatr([Atributo Clave Parcial])
+    atrM(Atributo Multivaluado)
+    atrD(Atributo Derivado)
     end
 
 
@@ -149,6 +131,18 @@ graph LR
     vin:::weak
     ent:::strong
     rel:::strong
-    classDef weak color:#30f, stroke:#00f, stroke-width:4px, 
+    atr:::strong
+    katr:::key
+    pkatr:::weak
+    pkatr:::key
+    atrM:::weak
+    atrD:::der
+
+    classDef weak color:#30f, stroke:#00f, stroke-width:2px, stroke-dasharray: 1 1
     classDef strong color:#000, stroke:#000, stroke-width:4px, 
+    classDef key color:#330, stroke:#880, stroke-width:4px, 
+    classDef der color:#033, stroke:#088, stroke-width:3px, stroke-dasharray: 5 5
 ```
+
+
+
