@@ -252,3 +252,12 @@ graph LR
   classDef strong color:#AAA,fill:#000,stroke:#AAA,stroke-width:3px
   classDef weak color:#AAA,fill:#000,stroke:#00f,stroke-width:3px,stroke-dasharray: 3 2
 ```
+
+```mermaid
+graph TD
+  SC[Personal]
+  SC -->|d, Total| Prof[Profesor]
+  SC -->|d, Total| Adm[Administrativo]
+  classDef strong stroke:#000,stroke-width:2px
+
+```
