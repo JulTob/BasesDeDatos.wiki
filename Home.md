@@ -119,6 +119,7 @@ graph LR
     end
  
   subgraph Atributos
+    direction LR
     atr([Atributo])
     katr([Atributo Clave])
     pkatr([Atributo Clave Parcial])
