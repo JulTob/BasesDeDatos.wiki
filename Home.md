@@ -118,6 +118,8 @@ graph LR
     vin{Vinculo}
     end
  
+
+
   subgraph Atributos
     direction LR
     atr([Atributo])
@@ -146,4 +148,91 @@ graph LR
 ```
 
 
+```mermaid
+---
+config:
+  theme: 'base'
+  themeVariables:
+    background: '#fff'
+---
+graph LR
+  subgraph Entidad
+    direction LR
+    ent[Entidad]
+    rel{Relación}
+
+    ent---|min, max|rel
+
+    end
+
+    ent:::strong
+    rel:::strong
+
+
+    classDef weak color:#30f, stroke:#00f, stroke-width:2px, stroke-dasharray: 1 1
+    classDef strong color:#000, stroke:#000, stroke-width:4px, 
+    classDef key color:#330, stroke:#880, stroke-width:4px, 
+    classDef der color:#033, stroke:#088, stroke-width:3px, stroke-dasharray: 5 5
+```
+
+
+
+
+```mermaid
+---
+config:
+  theme: 'base'
+  themeVariables:
+    background: '#fff'
+---
+graph LR
+  subgraph Especialización
+    d((Disjunción))
+    SC[Superclase] 
+     sC1[Subclase1]
+     sC2[Subclase2]
+     sC3[Subclase3]
+     SC ---> d ---> sC1 & sC2 & sC3
+    end
+
+    SC:::strong
+    sC1:::weak
+    sC2:::weak
+    sC3:::weak
+
+
+    classDef weak color:#30f, stroke:#00f, stroke-width:2px, stroke-dasharray: 1 1
+    classDef strong color:#000, stroke:#000, stroke-width:4px, 
+    classDef key color:#330, stroke:#880, stroke-width:4px, 
+    classDef der color:#033, stroke:#088, stroke-width:3px, stroke-dasharray: 5 5
+```
+
+```mermaid
+---
+config:
+  theme: 'base'
+  themeVariables:
+    background: '#fff'
+---
+graph LR
+  subgraph Generalización
+    s((Solapado))
+    SC[Superclase] 
+     sC1[Subclase1]
+     sC2[Subclase2]
+     sC3[Subclase3]
+     sC1 & sC2 & sC3 ---> s ---> SC 
+    end
+
+    SC:::strong
+    sC1:::weak
+    sC2:::weak
+    sC3:::weak
+
+
+    classDef weak color:#30f, stroke:#00f, stroke-width:2px, stroke-dasharray: 1 1
+    classDef strong color:#000, stroke:#000, stroke-width:4px, 
+    classDef key color:#330, stroke:#880, stroke-width:4px, 
+    classDef der color:#033, stroke:#088, stroke-width:3px, stroke-dasharray: 5 5
+```
 
