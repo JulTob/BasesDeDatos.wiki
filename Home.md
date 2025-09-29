@@ -83,15 +83,15 @@ graph LR
 | ---- |
 | Conjunto conexo de Información del mismo tipo. |
 
-> |  **Registro** |
+> |  **Registros** |
 > | ---- |
 > | Unidad Elemental de Información de una Tabla. |
 > > |  **Campo** |
 > > | ---- |
 > > | Unidad Elemental de Información del Registro. |
-> > > | **Registro** |
+> > > | **Atributo** |
 > > > | ---- |
-> > > | Cada entrada con campos específicos.  **Atributo** Campo perteneciente a un registro específico. |
+> > > | Cada entrada con campos específicos.  |
 
 
 
@@ -161,7 +161,7 @@ graph LR
     ent[Entidad]
     rel{Relación}
 
-    ent---|min, max|rel
+    ent---|min..max|rel
 
     end
 
@@ -235,3 +235,20 @@ graph LR
     classDef der color:#033, stroke:#088, stroke-width:3px, stroke-dasharray: 5 5
 ```
 
+# Ejemplo
+
+
+```mermaid
+graph LR
+  A[Alumno] ---o|0..N| M{Matrícula} ---o|1..N| S[Asignatura]
+
+```
+
+### Ejemplo de entidad débil
+```mermaid
+graph LR
+  P[Préstamo]:::strong -->|Identifica| Pago:::weak
+  Pago --o NumPago([Num. Pago ])
+  classDef strong color:#AAA,fill:#000,stroke:#AAA,stroke-width:3px
+  classDef weak color:#AAA,fill:#000,stroke:#00f,stroke-width:3px,stroke-dasharray: 3 2
+```
