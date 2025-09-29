@@ -1,0 +1,154 @@
+
+# FUNDAMENTOS DE BASES DE DATOS
+
+# Base de Datos
+Una Base de Datos es un sistema de Gestión para Grandes Volúmenes de Datos.
+- Permite operaciones sobre los datos.
+. Recupera y presenta la información
+
+| Colección estructurada de datos a los que accedemos de forma automática e independiente de las aplicaciones. |
+|-------------|
+
+
+#  Funciones sobre Datos
+Mínimas:
+- ⪢ Recogida
+- ♺ Procesamiento (transformación)
+- ⌂ Almacenamiento
+- ⪡ Recuperación
+- ⎙ Presentación
+	
+
+| <h3>Minimundo:</h3> |
+|----------------------|
+| Representación de una parte del mundo real. |
+
+
+| <h3>Persistencia:</h3>  |
+|-------------------------|
+| Datos que permanecen en el tiempo. |
+
+
+#  Software de Gestión de Bases de Datos
+> SGBD
+
+###  Ciclo básico:
+1. Definición (LDD)
+2. Manipulación (LMD)
+3. Restricciones (Integridad)
+
+
+
+```mermaid
+---
+config:
+  theme: 'base'
+  themeVariables:
+    background: '#fff'
+---
+graph LR
+  subgraph Sistema
+    direction TB
+    app[Aplicación de Usuario]
+    subgraph Software
+       direction TB
+       consulta[Sistema de Gestión de Consultas de Aplicaciones]
+       acceso[Sistema de Acceso a los Datos]
+       end
+    def[(Definiciones)]
+    data[(Datos)]
+    end
+
+    app <--> Software
+    Software <--> def
+    Software <--> data
+
+    app:::rojo
+    consulta:::azul
+    acceso:::azul
+    Software:::azul
+    def:::verde
+    data:::amarillo
+
+    classDef rojo color:#800, stroke:#f00, stroke-width:4px, fill:#FAA
+    classDef azul color:#008, stroke:#00f, stroke-width:4px, fill:#AAF
+    classDef verde color:#080, stroke:#0f0, stroke-width:4px, fill:#AFA
+    classDef amarillo color:#880, stroke:#ff0, stroke-width:4px, fill:#FFA
+```
+
+
+# **Tablas de Datos**
+
+| Tabla |
+| ---- |
+| Conjunto conexo de Información del mismo tipo. |
+
+> |  **Registro** |
+> | ---- |
+> | Unidad Elemental de Información de una Tabla. |
+> > |  **Campo** |
+> > | ---- |
+> > | Unidad Elemental de Información del Registro. |
+> > > | **Registro** |
+> > > | ---- |
+> > > | Cada entrada con campos específicos.  **Atributo** Campo perteneciente a un registro específico. |
+
+
+
+
+
+
+# Diagramas
+```mermaid
+---
+config:
+  theme: 'base'
+  themeVariables:
+    background: '#fff'
+---
+graph LR
+  subgraph Entidad
+    direction TB
+    ent[Entidad]
+    dev[[Entidad Devil]]
+    end
+  subgraph Relación
+    rel{Relación}
+    vin{Vinculo}
+    end
+
+
+    dev:::weak
+    vin:::weak
+    ent:::strong
+    rel:::strong
+    classDef weak color:#30f, stroke:#00f, stroke-width:4px, 
+    classDef strong color:#000, stroke:#000, stroke-width:4px, 
+```
+
+
+
+```mermaid
+---
+config:
+  theme: 'base'
+  themeVariables:
+    background: '#fff'
+---
+graph LR
+  subgraph "Grafica Basica"
+    direction TB
+    ent[Entidad]
+    dev[[Entidad Devil]]
+    rel{Relación}
+    vin{Vinculo}
+    end
+
+
+    dev:::weak
+    vin:::weak
+    ent:::strong
+    rel:::strong
+    classDef weak color:#30f, stroke:#00f, stroke-width:4px, 
+    classDef strong color:#000, stroke:#000, stroke-width:4px, 
+```
