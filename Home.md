@@ -229,7 +229,6 @@ graph LR
     sC2:::weak
     sC3:::weak
 
-
     classDef weak color:#30f, stroke:#00f, stroke-width:2px, stroke-dasharray: 1 1
     classDef strong color:#000, stroke:#000, stroke-width:4px, 
     classDef key color:#330, stroke:#880, stroke-width:4px, 
