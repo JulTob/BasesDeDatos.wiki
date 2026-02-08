@@ -178,3 +178,163 @@ Lex    | De Haan    | LDEHAAN  | 17000
 Steven | King       | SKING    | 24000
 
 107x4: 428 data elements 
+
+## Ejercicio e)
+Realizar una lista como la anterior añadiendo además la columna correspondiente al nombre del departamento. ¿Qué se observa respecto al número de filas obtenidas en esta consulta respecto a la anterior? ¿Qué explicación puedes dar al respecto?
+
+$$
+E:= 𝛒(EMPLOYEES)
+$$
+
+$$
+D:= 𝛒(DEPARTMENTS)
+$$
+
+$$
+a:= E.Department＿ID = D.Department＿ID
+$$
+
+$$
+ED :=
+E \underset{a}{⋈} D
+$$
+
+$$
+b :=
+{
+FIRST＿NAME,
+LAST＿NAME,
+EMAIL,
+SALARY,
+DEPARTMENT＿NAME
+}
+$$
+
+$$
+R₁ := 𝜋_{(b)}[ED]
+$$
+
+$$
+R :=
+\tau_{\text{SALARY} \uparrow}(R_1)
+$$
+
+```SQL
+SELECT
+    E.first_name      AS Nombre,
+    E.last_name       AS Apellidos,
+    E.email           AS Email,
+    E.salary          AS Salario,
+    D.department_name AS Departamento
+
+  FROM EMPLOYEES AS E
+      JOIN DEPARTMENTS AS D
+          ON E.DEPARTMENT_ID = D.DEPARTMENT_ID
+
+  ORDER BY 
+      E.salary
+;
+```
+
+
+Nombre | Apellidos  | Email   | Salario | Departamento
+------ | ---------- | ------- | ------- | ------------
+TJ.    | Olson      | TJOLSON | 2100    | Shipping
+Steven | Markle     | SMARKLE | 2200    | Shipping
+Hazel  | Philtanker | HPHILTAN | 2200   | Shipping
+James  | Landry     | JLANDRY  | 2400   | Shipping
+Ki     | Gee        | KGEE     | 2400   | Shipping
+...    | ...        | ...      | ...    | ...
+Karen  | Partners   | KPARTNER | 13500  | Sales
+John   | Russell    | JRUSSEL  | 14000  | Sales
+Neena  | Kochhar    | NKOCHHAR | 17000  | Executive
+Lex    | De Haan    | LDEHAAN  | 17000  | Executive
+Steven | King       | SKING    | 24000  | Executive
+
+106 rows × 5 columns
+
+Hay un miembro menos. El inner join no ha encontrado match
+
+Vamos a verificar cuántos empleados tienen un `DEPARTMENT_ID` nulo, lo cual explicaría por qué no fueron incluidos en el `INNER JOIN`.
+
+```SQL
+SELECT
+    COUNT(*) AS Employees_Without_Department
+FROM
+    EMPLOYEES
+WHERE
+    DEPARTMENT_ID IS NULL;
+```
+
+| Employees_Without_Department |
+| ----------------------------- |
+| 1 |
+
+
+Efectivamente, la ausencia de este empleado indica un Empleado sin departamento, omitido por el inner join.
+
+Un método sin usar el comando `INNER JOIN` sería usando `FROM-WHERE`
+
+```SQL
+SELECT
+    EMPLOYEES.first_name,
+    EMPLOYEES.Department_ID,
+    DEPARTMENTS.Department_ID,
+    DEPARTMENTS.Department_Name
+FROM
+    EMPLOYEES, DEPARTMENTS
+WHERE
+    EMPLOYEES.Department_ID = DEPARTMENTS.Department_ID
+    ;
+```
+
+first_name | department_id | department_id | department_name
+---------- | ------------- | ------------- | ---------------
+Steven     | 90.0          | 90            | Executive
+Neena      | 90.0          | 90            | Executive
+Lex        | 90.0          | 90            | Executive
+Alexander  | 60.0          | 60            | IT
+Bruce      | 60.0          | 60            | IT
+...        | ...           | ...           | ...
+Pat        | 20.0          | 20            | Marketing
+Susan      | 40.0          | 40            | Human Resources
+Hermann    | 70.0          | 70            | Public Relations
+Shelley    | 110.0         | 110           | Accounting
+William    | 110.0         | 110           | Accounting
+
+ 106x4: 424 data elements
+
+
+```SQL
+SELECT
+    EMPLOYEES.first_name AS Nombre,
+    EMPLOYEES.last_name  AS Apellidos,
+    EMPLOYEES.email      AS Email,
+    EMPLOYEES.salary     AS Salario,
+    DEPARTMENTS.Department_Name AS Departamento
+FROM
+    EMPLOYEES, DEPARTMENTS
+WHERE
+    EMPLOYEES.Department_ID = DEPARTMENTS.Department_ID
+    ;
+```
+
+Nombre | Apellidos | Email | Salario | Departamento
+------ | --------- | ----- | ------- | ------------
+Steven | King | SKING | 24000 | Executive
+Neena | Kochhar | NKOCHHAR | 17000 | Executive
+Lex | De Haan | LDEHAAN | 17000 | Executive
+Alexander | Hunold | AHUNOLD | 9000 | IT
+Bruce | Ernst | BERNST | 6000 | IT
+... | ... | ... | ... | ...
+Pat | Fay | PFAY | 6000 | Marketing
+Susan | Mavris | SMAVRIS | 6500 | Human Resources
+Hermann | Baer | HBAER | 10000 | Public Relations
+Shelley | Higgins | SHIGGINS | 12000 | Accounting
+William | Gietz | WGIETZ | 8300 | Accounting
+
+106 rows × 5 columns
+
+## Exploración Propia: Contar Empleados por Departamento
+
+Quiero probar a obtener el nombre del departamento y el número de empleados que pertenecen a cada uno. Sería conveniente para entender el funcionamiento de los join.
