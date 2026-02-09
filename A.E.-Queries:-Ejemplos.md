@@ -338,3 +338,124 @@ William | Gietz | WGIETZ | 8300 | Accounting
 ## Exploración Propia: Contar Empleados por Departamento
 
 Quiero probar a obtener el nombre del departamento y el número de empleados que pertenecen a cada uno. Sería conveniente para entender el funcionamiento de los join.
+
+
+```SQL
+SELECT
+    Dep.department_name AS NombreDepartamento,
+    COUNT(Emp.employee_id) AS NumeroDeEmpleados
+FROM
+    DEPARTMENTS AS Dep
+INNER JOIN
+    EMPLOYEES AS Emp
+    ON
+        Dep.department_id = Emp.department_id
+GROUP BY
+    Dep.department_name
+ORDER BY
+    NumeroDeEmpleados DESC
+;
+```
+
+NombreDepartamento | NumeroDeEmpleados
+-- | --
+Shipping | 45
+Sales | 34
+Purchasing | 6
+Finance | 6
+IT | 5
+Executive | 3
+Marketing | 2
+Accounting | 2
+Public Relations | 1
+Human Resources | 1
+Administration | 1
+
+11x2: 22 data elements
+
+## Ejercicio f)
+Obtener una lista de aquellos apellidos de empleados que no comiencen por la letra e ni terminen por la letra n, pero que contengan la letra t ordenada alfabéticamente por apellido de la A a la Z.
+
+```SQL
+SELECT DISTINCT
+    last_name AS Apellido
+FROM
+    EMPLOYEES
+WHERE
+    last_name NOT LIKE 'E%'
+    AND last_name NOT LIKE '%n'
+    AND last_name LIKE '%t%'
+ORDER BY
+    last_name ASC;
+```
+
+
+Apellido
+--
+Bates
+Bissot
+Cambrault
+Faviet
+Gates
+Gietz
+Grant
+Lorentz
+Matos
+Partners
+Pataballa
+Patel
+Philtanker
+Smith
+Stiles
+Taylor
+Tobias
+Tucker
+Tuvault
+Zlotkey
+
+20x1: 20 data elements
+
+## Ejercicio g)
+Mostrar Nombre y Apellidos en una única columna con el formato 'Apellidos, Nombre' para todos los empleados cuyo teléfono contenga el prefijo 515.
+
+```SQL
+SELECT
+    last_name || ', ' || first_name AS "Nombre Completo"
+FROM
+    EMPLOYEES
+WHERE
+    phone_number LIKE '515%'
+;
+```
+
+
+Nombre Completo
+--
+King, Steven
+Kochhar, Neena
+De Haan, Lex
+Greenberg, Nancy
+Faviet, Daniel
+Chen, John
+Sciarra, Ismael
+Urman, Jose Manuel
+Popp, Luis
+Raphaely, Den
+Khoo, Alexander
+Baida, Shelli
+Tobias, Sigal
+Himuro, Guy
+Colmenares, Karen
+Whalen, Jennifer
+Hartstein, Michael
+Mavris, Susan
+Baer, Hermann
+Higgins, Shelley
+Gietz, William
+
+21x1: 21 data elements
+
+## Ejercicio h)
+Obtener una lista de aquellos apellidos de empleados que están repetidos y no terminen por la letra h o r, indicando el número de repeticiones.
+
+```SQL```
