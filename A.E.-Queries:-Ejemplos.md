@@ -2,7 +2,7 @@
 Mostrar el Nombre, Apellidos y número de teléfono de los empleados cuyo trabajo sea de vendedor (es decir que job_id sea IT_PROG).
 
 1. $R_1$ := 𝜎(JOB_ID = "IT_PROG")[EMPLOYEES]
-2. $R_2$ := 𝜋(FIRST_NAME, LAST_NAME, PHONE_NUMBER)[$R_1$]
+2. $R_2$ := 𝜋(FIRST_NAME, LAST_NAME, PHONE_NUMBER)[ $R_1$ ]
 
 ```SQL
 SELECT
